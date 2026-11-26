@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087b53">
+<title>Serviço Perto - Moçambique</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#18352b}
+header{background:#087b53;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header h1{font-size:28px;margin:0}
+header p{margin:9px 0 0}
+main{max-width:650px;margin:auto;padding:20px}
+h2{font-size:20px;margin:25px 0 15px}
+input{width:100%;padding:16px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category{background:white;border:1px solid #e2eae5;border-radius:14px;padding:19px 10px;text-align:center;cursor:pointer;font-size:16px;color:#087b53;font-weight:bold}
+.category span{display:block;font-size:27px;margin-bottom:9px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:12px;border:1px solid #e2eae5}
+.card p{color:#718078;font-size:14px}
+.tag{color:#087b53;font-size:13px}
+button{cursor:pointer}
+footer{text-align:center;padding:25px;color:#718078;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>📍 Serviço Perto</h1>
+<p>Encontre profissionais perto de si.</p>
+<p>🇲🇿 Moçambique</p>
+</header>
+
+<main>
+<h2>Que serviço procura?</h2>
+<input id="search" placeholder="Ex.: Eletricista, canalizador...">
+
+<h2>Explorar categorias</h2>
+<div class="grid" id="categories">
+<button class="category" data-name="Eletricista"><span>⚡</span>Eletricistas</button>
+<button class="category" data-name="Canalizador"><span>🚰</span>Canalizadores</button>
+<button class="category" data-name="Pintor"><span>🎨</span>Pintores</button>
+<button class="category" data-name="Limpeza"><span>🧹</span>Limpeza</button>
+<button class="category" data-name="Mecânico"><span>🚗</span>Mecânicos</button>
+<button class="category" data-name="Informática"><span>💻</span>Informática</button>
+<button class="category" data-name="Pedreiro"><span>🧱</span>Pedreiros</button>
+<button class="category" data-name="Carpinteiro"><span>🪚</span>Carpinteiros</button>
+</div>
+
+<h2>Como funciona?</h2>
+<div class="card">
+<p>🔎 <b>1. Procure</b><br>Escolha o serviço de que precisa.</p>
+<p>📍 <b>2. Encontre</b><br>Descubra profissionais na sua região.</p>
+<p>📞 <b>3. Contacte</b><br>Converse diretamente com o profissional.</p>
+</div>
+
+<h2>Profissionais</h2>
+<div class="card" id="results">
+<b>Seja o primeiro profissional!</b>
+<p>Em breve poderá encontrar aqui profissionais de todo Moçambique.</p>
+<span class="tag">Cadastro de profissionais em breve</span>
+</div>
+</main>
+
+<footer>
+Serviço Perto © 2026<br>
+Conectando Moçambique 🇲🇿
+</footer>
+
+<script>
+const search=document.getElementById('search');
+const results=document.getElementById('results');
+
+function showCategory(name){
+search.value=name;
+results.textContent='Ainda não existem profissionais cadastrados em '+name+'.';
+}
+
+document.querySelectorAll('.category').forEach(button=>{
+button.addEventListener('click',()=>{
+showCategory(button.dataset.name);
+});
+});
+
+search.addEventListener('input',()=>{
+const value=search.value.trim();
+results.textContent=value
+?'A procurar profissionais de '+value+'. Ainda não existem perfis cadastrados.'
+:'Ainda não existem profissionais cadastrados.';
+});
+</script>
+</body>
+</html>
